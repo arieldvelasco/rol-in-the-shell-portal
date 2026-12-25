@@ -1,0 +1,58 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TopLikedPosts from '../../components/TopLikedPosts.astro';
+import { getAllEntries, getLatestEntries } from '../../lib/latest-entries';
+
+const allEntries = await getAllEntries();
+const latestEntries = await getLatestEntries(6);
+---
+
+<Layout title="Inicio">
+	<section class="mx-auto max-w-5xl px-4 py-16">
+		<h1 class="max-w-[18ch] text-5xl">Tu mesa, mejor preparada</h1>
+		<p class="mt-4 max-w-2xl text-lg text-muted">
+			Blog de opinión, reseñas, tutoriales y recursos listos para usar:
+			personajes, NPCs, mapas, tablas y aventuras para tus partidas.
+		</p>
+		<div class="mt-6 flex flex-wrap gap-3">
+			<a href="/recursos" class="btn btn-primary">Explorar recursos</a>
+			<a href="/blog" class="btn btn-ghost">Leer el blog</a>
+			<a href="/tutoriales" class="btn btn-ghost">Tutoriales</a>
+			<a href="/resenas" class="btn btn-ghost">Reseñas</a>
+		</div>
+	</section>
+
+	{
+		latestEntries.length > 0 && (
+			<div class="mx-auto max-w-5xl px-4">
+				<hr class="hr" />
+			</div>
+		)
+	}
+
+	{
+		latestEntries.length > 0 && (
+			<section class="mx-auto max-w-5xl px-4 pb-20 pt-8">
+				<div class="grid gap-8 lg:grid-cols-[2fr_1fr]">
+					<div>
+						<h6 class="mb-2 text-accent">Novedades</h6>
+						<h2 class="mb-5">Últimas publicaciones</h2>
+						<div class="grid gap-4 sm:grid-cols-2">
+							{latestEntries.map((entry) => (
+								<a href={entry.href} class="card shadow-sm transition hover:shadow-md">
+									<span class="card-kicker">{entry.kind}</span>
+									<h3 class="card-title">{entry.title}</h3>
+									{entry.excerpt && <p class="card-body">{entry.excerpt}</p>}
+									<time class="card-meta" datetime={entry.date.toISOString()}>
+										{entry.date.toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' })}
+									</time>
+								</a>
+							))}
+						</div>
+					</div>
+					<TopLikedPosts entries={allEntries} />
+				</div>
+			</section>
+		)
+	}
+</Layout>

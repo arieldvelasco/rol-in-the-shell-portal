@@ -1,58 +1,36 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import TopLikedPosts from '../components/TopLikedPosts.astro';
-import { getAllEntries, getLatestEntries } from '../lib/latest-entries';
-
-const allEntries = await getAllEntries();
-const latestEntries = await getLatestEntries(6);
+import '../styles/global.css';
 ---
 
-<Layout title="Inicio">
-	<section class="mx-auto max-w-5xl px-4 py-16">
-		<h1 class="max-w-[18ch] text-5xl">Tu mesa, mejor preparada</h1>
-		<p class="mt-4 max-w-2xl text-lg text-muted">
-			Blog de opinión, reseñas, tutoriales y recursos listos para usar:
-			personajes, NPCs, mapas, tablas y aventuras para tus partidas.
-		</p>
-		<div class="mt-6 flex flex-wrap gap-3">
-			<a href="/recursos" class="btn btn-primary">Explorar recursos</a>
-			<a href="/blog" class="btn btn-ghost">Leer el blog</a>
-			<a href="/tutoriales" class="btn btn-ghost">Tutoriales</a>
-			<a href="/resenas" class="btn btn-ghost">Reseñas</a>
-		</div>
-	</section>
-
-	{
-		latestEntries.length > 0 && (
-			<div class="mx-auto max-w-5xl px-4">
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="robots" content="noindex, nofollow" />
+		<meta name="description" content="Rol in the Shell está en construcción. Muy pronto vas a poder explorar nuestro portal de rol." />
+		<title>En construcción · Rol in the Shell</title>
+		<script is:inline>
+			const stored = localStorage.getItem('rits-theme');
+			if (stored === 'light' || stored === 'dark') {
+				document.documentElement.setAttribute('data-theme', stored);
+			}
+		</script>
+	</head>
+	<body class="flex min-h-screen flex-col">
+		<main class="flex flex-1 items-center justify-center px-6 py-16">
+			<section class="w-full max-w-xl text-center">
+				<p class="card-kicker text-sm">Rol in the Shell</p>
+				<h1 class="mt-3 text-4xl sm:text-5xl">En construcción</h1>
+				<p class="mx-auto mt-5 max-w-md text-lg text-muted">
+					Estamos preparando el portal de rol: blog, reseñas, tutoriales y recursos
+					para GMs y jugadores. Volvé pronto.
+				</p>
 				<hr class="hr" />
-			</div>
-		)
-	}
-
-	{
-		latestEntries.length > 0 && (
-			<section class="mx-auto max-w-5xl px-4 pb-20 pt-8">
-				<div class="grid gap-8 lg:grid-cols-[2fr_1fr]">
-					<div>
-						<h6 class="mb-2 text-accent">Novedades</h6>
-						<h2 class="mb-5">Últimas publicaciones</h2>
-						<div class="grid gap-4 sm:grid-cols-2">
-							{latestEntries.map((entry) => (
-								<a href={entry.href} class="card shadow-sm transition hover:shadow-md">
-									<span class="card-kicker">{entry.kind}</span>
-									<h3 class="card-title">{entry.title}</h3>
-									{entry.excerpt && <p class="card-body">{entry.excerpt}</p>}
-									<time class="card-meta" datetime={entry.date.toISOString()}>
-										{entry.date.toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' })}
-									</time>
-								</a>
-							))}
-						</div>
-					</div>
-					<TopLikedPosts entries={allEntries} />
-				</div>
+				<p class="text-sm text-muted">Muy pronto vas a poder explorar todo el contenido.</p>
 			</section>
-		)
-	}
-</Layout>
+		</main>
+	</body>
+</html>
